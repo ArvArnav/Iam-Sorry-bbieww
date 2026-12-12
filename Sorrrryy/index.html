@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080809">
+  <meta name="description" content="A quiet letter from the heart.">
+  <title>Unsaid Feelings — A Letter From My Heart</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@200;300;400;500&display=swap');
+    :root{color-scheme:dark;--bg:#080809;--red:#87343d;--pale:#e9dddd;--muted:#a79b9d;--line:#754047}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;background:#080809}
+    body{margin:0;min-height:100%;background:transparent;color:var(--pale);font-family:Montserrat,Arial,sans-serif;overflow-x:hidden}
+    button{font:inherit}
+    .page-bg-video{position:fixed;inset:0;z-index:0;width:100vw;height:100vh;height:100dvh;object-fit:cover;object-position:center;filter:brightness(.62) saturate(.78) contrast(1.04);pointer-events:none}
+    .page-bg-shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(8,5,8,.20),rgba(12,5,9,.36) 48%,rgba(5,5,8,.52)),radial-gradient(ellipse at 50% 38%,rgba(103,30,47,.12),transparent 66%)}
+    .rain-glow{position:fixed;inset:0;z-index:19;pointer-events:none;opacity:.18;background:repeating-linear-gradient(112deg,transparent 0 31px,rgba(214,222,231,.2) 32px,transparent 33px 67px);background-size:160px 100%;animation:rain-glow 1.1s linear infinite;mix-blend-mode:screen}
+    @keyframes rain-glow{to{background-position:-65px 130px}}
+    .heart-drift{position:fixed;inset:0;z-index:2;overflow:hidden;pointer-events:none;color:#e5aeb7;text-shadow:0 0 18px #b33d5c;opacity:.36}
+    .heart-drift span{position:absolute;bottom:-12vh;font-size:clamp(15px,2.5vw,27px);animation:heart-rise 18s linear infinite;filter:blur(.2px)}
+    .heart-drift span:nth-child(1){left:8%;animation-delay:-3s;font-size:22px}.heart-drift span:nth-child(2){left:25%;animation-delay:-12s;font-size:18px}.heart-drift span:nth-child(3){left:51%;animation-delay:-7s;font-size:28px}.heart-drift span:nth-child(4){left:69%;animation-delay:-15s;font-size:15px}.heart-drift span:nth-child(5){left:84%;animation-delay:-5s;font-size:24px}.heart-drift span:nth-child(6){left:94%;animation-delay:-10s;font-size:17px}
+    @keyframes heart-rise{0%{transform:translate3d(0,0,0) rotate(-12deg) scale(.75);opacity:0}12%{opacity:.8}75%{opacity:.55}100%{transform:translate3d(28px,-115vh,0) rotate(18deg) scale(1.2);opacity:0}}
+    .rain{position:fixed;inset:-20% 0;z-index:20;pointer-events:none;opacity:.13;background-image:repeating-linear-gradient(105deg,transparent 0 48px,rgba(190,205,215,.5) 49px,transparent 50px 100px);background-size:190px 100%;animation:rain  .8s linear infinite}
+    @keyframes rain{to{background-position:-80px 190px}}
+    .intro{position:fixed;inset:0;z-index:10;display:grid;place-items:center;min-height:100svh;padding:24px;background:radial-gradient(ellipse at 50% 48%,rgba(40,23,25,.48) 0%,rgba(18,14,16,.58) 43%,rgba(7,7,8,.72) 82%);transition:opacity 1.15s ease,visibility 1.15s ease}
+    .intro::before,.intro::after{content:"";position:absolute;width:min(62vw,330px);aspect-ratio:1;border:1px solid #7d414533;transform:rotate(45deg);animation:pulse 6s ease-in-out infinite}
+    .intro::after{width:min(47vw,245px);animation-delay:1.2s}
+    @keyframes pulse{0%,100%{opacity:.12;scale:.9}50%{opacity:.55;scale:1.08}}
+    .intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+    .intro-content{position:relative;z-index:2;width:min(100%,680px);text-align:center;padding:24px 16px}
+    .heart{font-size:clamp(62px,12vw,92px);display:inline-block;filter:drop-shadow(0 0 24px #a3344266);animation:float 3.4s ease-in-out infinite}
+    @keyframes float{50%{transform:translateY(-11px) rotate(3deg)}}
+    .eyebrow,.caption-small,.song-sub,.label{font-size:9px;letter-spacing:.36em;text-transform:uppercase;color:#a8757b}
+    .eyebrow{margin:24px 0 18px}
+    h1{font:400 clamp(38px,7.5vw,72px)/.99 'Cormorant Garamond',Georgia,serif;margin:0;color:#f0e4e4}
+    .intro-copy{font:italic clamp(17px,3vw,22px) 'Cormorant Garamond',Georgia,serif;color:#b9aaac;margin:22px 0 34px}
+    .enter{min-width:154px;padding:16px 34px;border:1px solid #8c5057;background:linear-gradient(120deg,#301719,#130e10);color:#f0dfe1;letter-spacing:.34em;text-transform:uppercase;font-size:10px;cursor:pointer;transition:background .3s,box-shadow .3s,transform .3s}
+    .enter:hover,.enter:focus-visible{background:#51242a;box-shadow:0 0 32px #a33a4555;transform:translateY(-2px);outline:none}
+    .tiny{font-size:9px;letter-spacing:.15em;color:#74686b;margin-top:20px}
+    main{opacity:0;visibility:hidden;transition:opacity 1.3s ease;min-height:100svh;position:relative;z-index:3}
+    main.show{opacity:1;visibility:visible}
+    .visual{height:min(72svh,790px);min-height:390px;position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(10,6,9,.12),rgba(8,8,9,.28));isolation:isolate}
+    /* Keep the original Gojo clip edge-to-edge inside its own hero section. */
+    .visual video{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center center;background:#080809}
+    
+    .visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,8,.18),transparent 38%,rgba(8,8,9,.58) 100%)}
+    .visual-caption{position:absolute;z-index:2;left:18px;right:18px;bottom:clamp(32px,7vh,70px);text-align:center}
+    .caption-small{margin-bottom:14px;color:#d0a2a5}
+    .visual-caption h2{font:italic 400 clamp(30px,6vw,58px)/1.08 'Cormorant Garamond',Georgia,serif;margin:0;text-shadow:0 2px 24px #000}
+    .song-area{padding:clamp(42px,7vw,72px) 18px 65px;text-align:center;background:linear-gradient(180deg,rgba(26,13,18,.66),rgba(8,8,9,.48))}
+    .song-name{font:italic 400 23px 'Cormorant Garamond',Georgia,serif;color:#d8c0c2;margin:0 0 7px}
+    .song-sub{font-size:8px;color:#786d70;margin-bottom:35px}
+    .lyric-wrap{width:min(100%,800px);min-height:150px;margin:0 auto;display:grid;place-items:center;padding:20px 12px;position:relative;isolation:isolate}
+    .lyric{font:italic 600 clamp(29px,5.6vw,51px)/1.18 'Cormorant Garamond',Georgia,serif;color:#fff0f1;text-shadow:0 0 10px #d46b823d,0 0 34px #a33a4566;opacity:0;transform:translateY(9px) scale(.985);filter:blur(5px);letter-spacing:.045em;overflow-wrap:anywhere;will-change:opacity,transform,filter}
+    .lyric.active{animation:lyric-arrive .72s cubic-bezier(.18,.72,.2,1) forwards}
+    .lyric-dust{position:absolute;left:12px;right:12px;top:50%;width:calc(100% - 24px);transform:translateY(-50%);pointer-events:none;color:#cbb8ba;opacity:.9;filter:blur(.2px);text-shadow:0 0 3px #e2c9ca,2px -2px 5px #a77b80,-3px 3px 7px #80656a;animation:ash-disperse .78s ease-out forwards}
+    @keyframes lyric-arrive{0%{opacity:0;transform:translateY(9px) scale(.985);filter:blur(5px);letter-spacing:.09em}65%{opacity:1;filter:blur(.4px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0);letter-spacing:0}}
+    @keyframes ash-disperse{0%{opacity:.9;filter:blur(0);transform:translateY(-50%) scale(1);letter-spacing:0;mask-image:linear-gradient(to top,#000 0%,#000 100%)}45%{opacity:.55;filter:blur(2px);transform:translateY(-56%) scale(1.015);letter-spacing:.08em;mask-image:linear-gradient(to top,transparent 0%,#000 45%,#000 100%)}100%{opacity:0;filter:blur(8px);transform:translateY(-34%) scale(1.055);letter-spacing:.22em;mask-image:linear-gradient(to top,transparent 0%,transparent 100%)}}
+    .lyric-hint{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:#6d6265;margin-top:16px}
+    .heartbreak-note{margin:28px auto 0;max-width:700px;padding:0 12px;font:italic 500 clamp(22px,4.2vw,34px)/1.35 'Cormorant Garamond',Georgia,serif;color:#f1cdd2;text-shadow:0 0 8px #d65d78,0 0 22px #b83d5d,0 0 44px #8d2948;animation:note-pulse 3.4s ease-in-out infinite}
+    @keyframes note-pulse{0%,100%{opacity:.82;filter:brightness(.9);transform:scale(1)}50%{opacity:1;filter:brightness(1.35);transform:scale(1.018)}}
+    .flower-rain{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+    .flower{position:absolute;top:-55px;width:24px;height:24px;opacity:0;animation:flower-fall var(--fall,9s) linear var(--delay,0s) infinite}
+    .flower i{position:absolute;left:9px;top:1px;width:7px;height:13px;border-radius:80% 15% 75% 20%;background:linear-gradient(145deg,#e7b8bd,#87515e 75%);transform-origin:50% 11px;box-shadow:0 0 7px #c4778466}
+    .flower i:nth-child(2){transform:rotate(72deg)}.flower i:nth-child(3){transform:rotate(144deg)}.flower i:nth-child(4){transform:rotate(216deg)}.flower i:nth-child(5){transform:rotate(288deg)}
+    .flower b{position:absolute;left:10px;top:10px;width:5px;height:5px;border-radius:50%;background:#6d3c48;box-shadow:0 0 5px #e6aab4}
+    @keyframes flower-fall{0%{opacity:0;transform:translate3d(0,-8vh,0) rotate(0deg)}12%{opacity:.82}80%{opacity:.58}100%{opacity:0;transform:translate3d(var(--drift,45px),110vh,0) rotate(420deg)}}
+
+    .prelude-overlay{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:28px 22px;pointer-events:none;opacity:0;visibility:hidden;background:radial-gradient(ellipse at center,rgba(15,5,10,.38),rgba(5,4,7,.18) 58%,transparent 82%);transition:opacity .8s ease,visibility .8s ease}
+    .prelude-overlay.show{opacity:1;visibility:visible}
+    .prelude-line{width:min(100%,760px);text-align:center;font:italic 500 clamp(29px,6.2vw,53px)/1.22 'Cormorant Garamond',Georgia,serif;letter-spacing:.015em;color:#fff0f2;text-shadow:0 0 8px #f4c2cb,0 0 20px #d65d78,0 0 44px #9d294b,0 0 75px #70213d;opacity:0;transform:translateY(18px) scale(.96);filter:blur(9px);will-change:opacity,transform,filter}
+    .prelude-line.entering{animation:prelude-in 1.05s cubic-bezier(.18,.72,.2,1) forwards}
+    .prelude-line.leaving{animation:prelude-out .7s ease-in forwards}
+    .prelude-line::before,.prelude-line::after{content:'✧';display:inline-block;margin:0 12px;color:#d995a3;font-size:.48em;vertical-align:middle;text-shadow:0 0 15px #e77c96;animation:prelude-spark 2.2s ease-in-out infinite}
+    .prelude-line::after{animation-delay:1.1s}
+    @keyframes prelude-in{0%{opacity:0;transform:translateY(18px) scale(.96);filter:blur(9px);letter-spacing:.12em}65%{opacity:1;filter:blur(.4px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0);letter-spacing:.015em}}
+    @keyframes prelude-out{0%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}100%{opacity:0;transform:translateY(-15px) scale(1.035);filter:blur(10px);letter-spacing:.12em}}
+    @keyframes prelude-spark{0%,100%{opacity:.3;transform:scale(.75) rotate(0)}50%{opacity:1;transform:scale(1.3) rotate(45deg)}}
+    .prelude-overlay::before,.prelude-overlay::after{content:'';position:absolute;width:9px;height:15px;border-radius:85% 10% 75% 20%;background:linear-gradient(145deg,#efc0c8,#925364);opacity:0;filter:drop-shadow(0 0 8px #d66b83);animation:prelude-petal 5.5s ease-in-out infinite}
+    .prelude-overlay::before{left:17%;top:24%;transform:rotate(35deg)}.prelude-overlay::after{right:19%;bottom:25%;animation-delay:1.8s;transform:rotate(115deg)}
+    @keyframes prelude-petal{0%,100%{opacity:0;translate:0 0;rotate:0deg}25%,70%{opacity:.7}50%{translate:24px 38px;rotate:150deg}}
+    @media(max-width:600px){.prelude-line{font-size:clamp(27px,8vw,39px);line-height:1.25}.prelude-line::before,.prelude-line::after{margin:0 6px}}
+
+    .divider{width:55px;height:1px;background:linear-gradient(90deg,transparent,#95515a,transparent);margin:42px auto}
+    .letter{width:min(100%,700px);margin:0 auto;text-align:center;padding:24px 24px 105px;position:relative;isolation:isolate;overflow:hidden}
+    .letter>*:not(.flower-rain){position:relative;z-index:1}
+    .label{color:#a16c72;margin-bottom:22px}
+    .letter h3{font:italic 400 clamp(36px,6vw,52px) 'Cormorant Garamond',Georgia,serif;color:#fff0f2;margin:0 0 22px;text-shadow:0 0 8px #f1a0ad,0 0 22px #d0526c,0 0 48px #9e304d;animation:sorry-glow 2.8s ease-in-out infinite}
+    @keyframes sorry-glow{0%,100%{text-shadow:0 0 8px #f1a0ad,0 0 22px #d0526c,0 0 42px #9e304d}50%{text-shadow:0 0 12px #fff0f2,0 0 32px #ff7894,0 0 64px #b52d50}}
+    .letter p{font:400 clamp(16px,2.3vw,19px)/1.9 'Cormorant Garamond',Georgia,serif;color:#b6aaac;white-space:pre-line;margin:0}
+    .signature{font:italic 22px 'Cormorant Garamond',Georgia,serif;color:#bd858b;margin-top:30px}
+    .letter .miss-you{display:block;margin:34px auto 0;font:italic 700 clamp(34px,7vw,58px)/1.12 'Cormorant Garamond',Georgia,serif;letter-spacing:.035em;color:#fff0f3;text-shadow:0 0 10px #ffd5df,0 0 25px #ff7894,0 0 52px #b52d50;animation:miss-pulse 2.6s ease-in-out infinite}
+    @keyframes miss-pulse{0%,100%{transform:scale(1);text-shadow:0 0 10px #ffd5df,0 0 25px #ff7894,0 0 52px #b52d50}50%{transform:scale(1.035);text-shadow:0 0 16px #fff,0 0 36px #ff7894,0 0 72px #d43d65}}
+    .footer{text-align:center;padding:18px 12px 28px;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:#51474a}
+    .status{position:fixed;z-index:30;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);padding:10px 14px;border:1px solid #684047;background:#130e10ed;color:#dfcacc;font-size:11px;line-height:1.5;text-align:center;opacity:0;pointer-events:none;transition:opacity .3s}
+    .status.show{opacity:1}
+    .status.error{border-color:#a34b55;color:#f0c9cd}
+    @media(max-width:600px){.visual{height:62svh;height:62dvh;min-height:350px;max-height:620px}.visual video{object-position:center center}.song-area{padding-left:14px;padding-right:14px}.lyric-wrap{min-height:135px}.letter{padding-left:22px;padding-right:22px;padding-bottom:78px}.rain{opacity:.09}.intro-content{padding-inline:12px}}
+    /* Cinematic heartbreak polish: decorative only; audio cues remain untouched. */
+    .intro{overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 42%,rgba(76,27,39,.48),rgba(15,10,14,.78) 52%,rgba(4,4,7,.92) 100%)}
+    .intro::before,.intro::after{z-index:0;border-color:rgba(196,119,132,.24);box-shadow:0 0 45px rgba(139,45,66,.12),inset 0 0 35px rgba(139,45,66,.08)}
+    .intro::after{border-style:dashed;border-color:rgba(220,173,179,.16);animation:pulse 8s ease-in-out infinite reverse}
+    .intro-content{animation:intro-rise 1.25s cubic-bezier(.2,.7,.2,1) both}
+    @keyframes intro-rise{from{opacity:0;transform:translateY(24px) scale(.97);filter:blur(7px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+    .heart{animation:heart-float 4s ease-in-out infinite;filter:drop-shadow(0 0 13px #c04b6477) drop-shadow(0 0 38px #8b2e4655)}
+    @keyframes heart-float{0%,100%{transform:translateY(0) rotate(-4deg) scale(1)}50%{transform:translateY(-13px) rotate(4deg) scale(1.07)}}
+    .eyebrow{animation:soft-flicker 5s ease-in-out infinite}
+    @keyframes soft-flicker{0%,100%{opacity:.62;text-shadow:none}50%{opacity:1;text-shadow:0 0 16px #bd657777}}
+    h1{text-shadow:0 5px 35px rgba(0,0,0,.5),0 0 28px rgba(174,93,108,.16);animation:title-breathe 7s ease-in-out infinite}
+    @keyframes title-breathe{0%,100%{text-shadow:0 5px 35px #0008,0 0 18px #ae5d6c22}50%{text-shadow:0 5px 35px #0008,0 0 32px #c36a7b55}}
+    .intro-copy{animation:copy-in 1.8s .25s both}
+    @keyframes copy-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    .enter{position:relative;overflow:hidden;border-radius:2px;box-shadow:0 0 0 1px rgba(190,111,124,.12),0 10px 35px rgba(0,0,0,.3);animation:button-breathe 3.5s ease-in-out infinite}
+    .enter::before{content:"";position:absolute;top:-60%;left:-45%;width:32%;height:220%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,rgba(255,235,238,.28),transparent);animation:button-shine 4.5s ease-in-out infinite}
+    @keyframes button-shine{0%,55%{left:-50%}100%{left:135%}}
+    @keyframes button-breathe{0%,100%{box-shadow:0 0 0 1px #be6f7c20,0 8px 25px #0005}50%{box-shadow:0 0 0 1px #be6f7c66,0 0 28px #a33a4544}}
+    .tiny{animation:soft-flicker 6s ease-in-out infinite}
+    .song-area{position:relative;isolation:isolate;border-top:1px solid rgba(193,119,131,.12);border-bottom:1px solid rgba(193,119,131,.10)}
+    .song-area::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 0,rgba(119,39,57,.22),transparent 65%)}
+    .visual-caption,.letter,.footer{animation:content-soft 1.1s ease both}
+    @keyframes content-soft{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    .divider{height:1px;width:clamp(55px,12vw,100px);background:linear-gradient(90deg,transparent,#b86b77,transparent);box-shadow:0 0 15px #a34b5555}
+    .letter{background:linear-gradient(180deg,transparent,rgba(26,12,17,.22),transparent)}
+    .letter h3{text-shadow:0 0 26px rgba(176,91,108,.22)}
+    .page-bg-video{transform:scale(1.025);will-change:transform}
+    @media(max-width:600px){
+      .intro{padding:18px 16px}.intro-content{padding:22px 10px}.intro::before{width:min(72vw,290px)}.intro::after{width:min(55vw,220px)}
+      .heart{font-size:clamp(58px,18vw,78px)}h1{font-size:clamp(37px,10vw,54px);line-height:1.02}
+      .eyebrow{font-size:8px;letter-spacing:.25em}.intro-copy{font-size:18px;margin:18px 0 28px}
+      .enter{min-height:50px;min-width:148px}.visual{min-height:330px}
+      .page-bg-video{transform:none}.rain-glow{opacity:.12}.heart-drift{opacity:.22}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <video class="page-bg-video" id="pageBgVideo" autoplay muted playsinline loop preload="auto" aria-hidden="true">
+    <source src="assets/rain-background.mp4" type="video/mp4">
+  </video>
+  <div class="page-bg-shade" aria-hidden="true"></div>
+  <div class="rain" aria-hidden="true"></div>
+  <div class="rain-glow" aria-hidden="true"></div>
+  <div class="heart-drift" aria-hidden="true"><span>♡</span><span>💔</span><span>♡</span><span>♥</span><span>♡</span><span>💔</span><span>♡</span></div>
+  <section class="intro" id="intro" aria-label="Welcome">
+    <div class="intro-content">
+      <div class="heart" aria-hidden="true">💔</div>
+      <div class="eyebrow">a little piece of my heart</div>
+      <h1>Some feelings<br>never find their words.</h1>
+      <p class="intro-copy">There is something I wish you could understand...</p>
+      <button class="enter" id="enterBtn" type="button">Enter</button>
+      <div class="tiny">Please listen with your heart.</div>
+    </div>
+  </section>
+
+  <main id="main">
+    <div class="prelude-overlay" id="preludeOverlay" aria-live="polite" aria-atomic="true"><div class="prelude-line" id="preludeLine"></div></div>
+    <section class="visual">
+      <video id="visualVideo" muted playsinline loop preload="metadata" aria-hidden="true">
+        <source src="assets/rain-video.mp4" type="video/mp4">
+      </video>
+      <div class="visual-caption"><div class="caption-small">if only you could hear my heart</div><h2>I'm not good at saying<br>what I feel...</h2></div>
+    </section>
+    <section class="song-area">
+      <div class="lyric-wrap"><div class="lyric" id="lyricLine" aria-live="polite"></div></div>
+      <div class="lyric-hint">one line at a time · let the silence speak</div>
+      <div class="heartbreak-note">Leaving Uh Is not easy for me babiee</div>
+      <div class="divider"></div>
+    </section>
+    <section class="letter">
+      <div class="flower-rain" id="flowerRain" aria-hidden="true"></div>
+      <div class="label">there is still so much I wish I could tell you</div>
+      <h3>Please Forgive Me...</h3>
+      <p>I know I hurt you, and I am truly sorry. I keep thinking about my mistakes, and I wish I could go back and make things right. I never wanted to become the reason for your sadness.
+
+I am not asking you to forget what happened overnight. I only wish you could give me one more chance to show you that I have understood where I went wrong. I will be more careful with your feelings, listen instead of arguing, and put real effort into not repeating the same mistakes. I know words alone cannot prove that, but I want my actions to show you how sincerely I mean it.
+
+I miss the way things used to be, and I still hope that someday we can find our way back to each other. Would you ever consider coming back, babieww? If there is still a little place in your heart for me, I would be grateful for the chance to make things better.
+
+I will always wait for you, babieww — every moment, every day, every time. I will be here, hoping that one day you might want to talk again. I respect your feelings and your time; I just wanted you to know how much you mean to me.
+</p>
+      <div class="signature">With all my sincerity,</div>
+      <div class="miss-you">I MISS UH SO MUCHH</div>
+    </section>
+    <div class="footer">this took me 3.4 hours to make, because you’re special.</div>
+  </main>
+  <audio id="song" preload="auto">
+    <source src="assets/song.mp3" type="audio/mpeg">
+  </audio>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+
+  <script>
+    // Timestamped lines are synced to the supplied audio; empty entries create silent/instrumental gaps.
+    const syncedLyrics = [
+      {
+            "time": 0,
+            "text": ""
+      },
+      {
+            "time": 44,
+            "text": "Maine roya tujhe dhoondh-dhoondh ke, roya tha main tu na mila"
+      },
+      {
+            "time": 56.5,
+            "text": "Gehri si in raaton mein soya na tha main, rota tha teri yaad mein woh hi raat"
+      },
+      {
+            "time": 71.5,
+            "text": "Maine kabhi na socha tujhe, bas roya yun hi khud se"
+      },
+      {
+            "time": 78.5,
+            "text": "Yun dil ko... yun dil ko sambhalta raha"
+      },
+      {
+            "time": 84.5,
+            "text": "Maine roya tujhe dhoondh-dhoondh ke, roya tha main tu na mila"
+      },
+      {
+            "time": 116.5,
+            "text": "Raat ki gehri neendon mein main so na paayi, dard mein yun khud ko hi kyun tadpaayi, yun tadpaayi"
+      },
+      {
+            "time": 128.5,
+            "text": "Raat ki gehri neendon mein main so na paayi, dard mein yun khud ko hi kyun tadpaayi, tadpaayi"
+      },
+      {
+            "time": 141.5,
+            "text": "Maine kabhi na socha tujhe, bas roya yun hi khud se"
+      },
+      {
+            "time": 149.5,
+            "text": "Yun dil ko... yun dil ko sambhalta raha"
+      },
+      {
+            "time": 157.5,
+            "text": "Maine roya tujhe dhoondh-dhoondh ke, roya tha main tu na mila"
+      },
+      {
+            "time": 167.5,
+            "text": ""
+      },
+      {
+            "time": 197.5,
+            "text": "Khwahish jo thi meri bas tujhko paane ki, khwahish wahi meri bas khwahish hi reh gayi"
+      },
+      {
+            "time": 211.5,
+            "text": "Khwahish jo thi meri bas tujhko paane ki, khwahish wahi meri bas khwahish hi reh gayi"
+      },
+      {
+            "time": 222.5,
+            "text": "Maine kabhi na chhoda tujhe, bas roya yun hi khud se"
+      },
+      {
+            "time": 229.5,
+            "text": "Yun dil ko... yun dil ko sambhalta raha"
+      },
+      {
+            "time": 237.5,
+            "text": "Maine roya tujhe dhoondh-dhoondh ke, roya tha main tu na mila"
+      },
+      {
+            "time": 247.5,
+            "text": "Gehri si in raaton mein soya na tha main, rota tha teri yaad mein woh hi raat"
+      },
+      {
+            "time": 262.5,
+            "text": "Maine kabhi na socha tujhe, bas roya yun hi khud se"
+      },
+      {
+            "time": 269.5,
+            "text": "Yun dil ko... yun dil ko sambhalta raha"
+      },
+      {
+            "time": 275.5,
+            "text": "Maine roya tujhe dhoondh-dhoondh ke, roya tha main tu na mila"
+      },
+      {
+            "time": 291.5,
+            "text": "Tu na mila... aaaa..."
+      }
+];
+
+    const intro = document.getElementById('intro');
+    const main = document.getElementById('main');
+    // Hand-crafted CSS flowers: no emoji or image assets.
+    const flowerRain = document.getElementById('flowerRain');
+    for(let i=0;i<26;i++){
+      const flower=document.createElement('span');
+      flower.className='flower';
+      flower.style.left=(Math.random()*100)+'%';
+      flower.style.setProperty('--delay',(Math.random()*-12)+'s');
+      flower.style.setProperty('--fall',(7+Math.random()*8)+'s');
+      flower.style.setProperty('--drift',(-65+Math.random()*130)+'px');
+      flower.innerHTML='<i></i><i></i><i></i><i></i><i></i><b></b>';
+      flowerRain.appendChild(flower);
+    }
+
+    const enterBtn = document.getElementById('enterBtn');
+    const song = document.getElementById('song');
+    const video = document.getElementById('pageBgVideo');
+    const visualVideo = document.getElementById('visualVideo');
+    const lyricLine = document.getElementById('lyricLine');
+    const statusBox = document.getElementById('status');
+    let currentLyric = -1;
+    let lyricTimer;
+    let lyricFrame = 0;
+    const preludeOverlay = document.getElementById('preludeOverlay');
+    const preludeLine = document.getElementById('preludeLine');
+    const preludeMessages = [
+      { at: 2, text: 'Aapne mujhe sach mein chhor diya, babiee?' },
+      { at: 8, text: 'Kya ab sach mein pyaar nahi karte, babiee?' },
+      { at: 14, text: 'Aap mere liye sab kuch the na... phir kyun chale gaye aise?' },
+      { at: 20, text: 'Aap mujhe aise hi bhool jaoge, babiee?' },
+      { at: 26, text: 'Kya ab kabhi wapas nahi aaoge?' },
+      { at: 32, text: 'I know, babiee... gussa ho, nafrat karte ho. But I still love you and miss you, babiee.' }
+    ];
+    let preludeTimers = [];
+    function playPrelude(){
+      preludeTimers.forEach(clearTimeout);
+      preludeTimers = [];
+      preludeOverlay.classList.add('show');
+      preludeMessages.forEach((message, index)=>{
+        preludeTimers.push(setTimeout(()=>{
+          preludeLine.classList.remove('entering');
+          preludeLine.classList.add('leaving');
+          setTimeout(()=>{
+            preludeLine.textContent = message.text;
+            preludeLine.classList.remove('leaving');
+            void preludeLine.offsetWidth;
+            preludeLine.classList.add('entering');
+          }, index === 0 ? 80 : 520);
+        }, message.at * 1000));
+      });
+      // Last message fades away at 40s; the song's first lyric arrives at 44s.
+      preludeTimers.push(setTimeout(()=>{
+        preludeLine.classList.remove('entering');
+        preludeLine.classList.add('leaving');
+        preludeOverlay.classList.remove('show');
+      }, 40000));
+    }
+
+    function showStatus(message, isError=false){
+      statusBox.textContent = message;
+      statusBox.classList.toggle('error', isError);
+      statusBox.classList.add('show');
+      clearTimeout(lyricTimer);
+      lyricTimer = setTimeout(()=>statusBox.classList.remove('show'), isError ? 9000 : 3500);
+    }
+
+    function updateLyrics(){
+      if(!syncedLyrics.length) return;
+      const t = song.currentTime;
+      let low = 0, high = syncedLyrics.length - 1, index = -1;
+      // Binary search keeps the displayed cue tied to the audio clock.
+      while(low <= high){
+        const mid = (low + high) >> 1;
+        if(t >= syncedLyrics[mid].time){ index = mid; low = mid + 1; }
+        else high = mid - 1;
+      }
+      if(index === currentLyric) return;
+      const text = index >= 0 ? syncedLyrics[index].text : '';
+
+      // Let the previous line break away like fine ash while the new cue starts on time.
+      if(lyricLine.textContent && lyricLine.classList.contains('active')){
+        const dust = lyricLine.cloneNode(true);
+        dust.removeAttribute('id');
+        dust.className = 'lyric lyric-dust';
+        dust.setAttribute('aria-hidden','true');
+        lyricLine.parentElement.appendChild(dust);
+        dust.addEventListener('animationend',()=>dust.remove(),{once:true});
+      }
+
+      currentLyric = index;
+      lyricLine.classList.remove('active');
+      lyricLine.textContent = text;
+      if(text) requestAnimationFrame(()=>lyricLine.classList.add('active'));
+    }
+
+    function lyricClock(){
+      updateLyrics();
+      if(!song.paused && !song.ended) lyricFrame = requestAnimationFrame(lyricClock);
+    }
+    song.addEventListener('timeupdate', updateLyrics); // fallback for background tabs
+    song.addEventListener('seeked', updateLyrics);
+    song.addEventListener('play', ()=>{
+      cancelAnimationFrame(lyricFrame);
+      lyricClock();
+    });
+    song.addEventListener('pause', ()=>cancelAnimationFrame(lyricFrame));
+    song.addEventListener('ended', ()=>{
+      cancelAnimationFrame(lyricFrame);
+      currentLyric = -1;
+      lyricLine.classList.remove('active');
+      lyricLine.textContent = '';
+    });
+
+    song.addEventListener('error', ()=>showStatus('Music file not found. Keep assets/song.mp3 beside index.html, then reload.', true));
+    video.addEventListener('error', ()=>showStatus('Rain background not found. Keep assets/rain-background.mp4 inside the assets folder.', true));
+    visualVideo.addEventListener('error', ()=>showStatus('Gojo video not found. Keep the original assets/rain-video.mp4 inside the assets folder.', true));
+    // Subtle intro parallax on desktop; disabled on touch devices for smooth mobile performance.
+    if (window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+      const introContent = document.querySelector('.intro-content');
+      document.getElementById('intro').addEventListener('pointermove', (event) => {
+        const rect = event.currentTarget.getBoundingClientRect();
+        const dx = (event.clientX - rect.left) / rect.width - .5;
+        const dy = (event.clientY - rect.top) / rect.height - .5;
+        introContent.style.transform = `translate3d(${dx * 7}px, ${dy * 7}px, 0)`;
+      }, {passive:true});
+      document.getElementById('intro').addEventListener('pointerleave', () => {
+        introContent.style.transform = '';
+      }, {passive:true});
+    }
+
+    // Start the muted looping background as soon as the browser permits it.
+    video.play().catch(()=>{});
+
+    enterBtn.addEventListener('click', async ()=>{
+      enterBtn.disabled = true;
+      intro.classList.add('hide');
+      main.classList.add('show');
+      playPrelude();
+      window.scrollTo({top:0,behavior:'instant'});
+      song.currentTime = 0;
+
+      // Retry muted background playback during the user's click gesture.
+      const videoAttempt = video.play().catch(()=>null);
+      const visualAttempt = visualVideo.play().catch(()=>null);
+      try{
+        await song.play();
+      }catch(error){
+        console.error('Audio playback failed:', error);
+        showStatus('Music could not start. Check that assets/song.mp3 exists and is not renamed.', true);
+        enterBtn.disabled = false;
+      }
+      await Promise.all([videoAttempt, visualAttempt]);
+    });
+  </script>
+</body>
+</html>
